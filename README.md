@@ -14,6 +14,17 @@ All versions: https://kartikdhaduk.github.io/first-principle/
 | 2 | Redesign with client work | `v2/` | https://kartikdhaduk.github.io/first-principle/v2/ |
 | 1 | First site | `v1/` | https://kartikdhaduk.github.io/first-principle/v1/ |
 
+## Brand sheets
+
+| Sheet | For | Folder | Link |
+| --- | --- | --- | --- |
+| Connect the dots | Version 5 | `v5/brand/` | https://kartikdhaduk.github.io/first-principle/v5/brand/ |
+| Bloom | Version 4 | `v4/brand/` | https://kartikdhaduk.github.io/first-principle/v4/brand/ |
+| Daylight | Version 3 | `v3/brand/` | https://kartikdhaduk.github.io/first-principle/v3/brand/ |
+| Brand book | Version 2 | `v2/brand/` | https://kartikdhaduk.github.io/first-principle/v2/brand/ |
+
+## Version numbers
+
 There is no version 6 or 7. The numbers jump because version 8 was named directly.
 
 Each version also has a git tag (`v1` to `v9`) marking the commit that added it.
