@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Principle</title>
+<meta name="description" content="First Principle is a design and AI engineering studio for founders from pre-seed to Series A. Brand, product design and working MVPs, reasoned from the ground up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fafaf8,#0e0e0d);
+  --ink:light-dark(#121211,#f2f1ec);
+  --mute:light-dark(#5d5c57,#a3a29b);
+  --line:light-dark(#e2e1db,#2a2a27);
+  --panel:light-dark(#f0efea,#171716);
+  --surface:light-dark(#ffffff,#262623);
+  --shape:light-dark(#cfcdc6,#4d4c47);
+  --sig:#ff4a1c;
+  --on-sig:#121211;
+  --e:cubic-bezier(.76,0,.24,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --max:1240px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"ss01"}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:500;letter-spacing:-0.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.2}
+p{text-wrap:pretty}
+::selection{background:var(--sig);color:var(--on-sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:max(24px,4vw,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(72px,10vw,144px)}
+.mute{color:var(--mute)}
+.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--mute);max-width:56ch}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1 inherit;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .35s var(--out);touch-action:manipulation;will-change:transform}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--sig);color:var(--on-sig)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn .ar{width:16px;height:16px;transition:transform .35s var(--out)}
+.btn:hover .ar{transform:translateX(3px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.on{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-0.025em;font-size:18px;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.logo .stem{fill:var(--ink)}
+.logo .bowl{fill:var(--sig);transform-origin:8px 9px;transition:transform .6s var(--out)}
+.logo:hover .bowl{transform:rotate(-180deg) translateX(-0px)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mute);transition:color .2s,background-color .2s}
+.nav ul a:hover{color:var(--ink);background:var(--panel)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:880px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px);max-width:14ch}
+.hero .lede{margin-top:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.avail{display:flex;align-items:center;gap:10px;margin-top:40px;font-size:14px;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sig);position:relative;flex:none}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sig);animation:ping 2.4s var(--out) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3.2);opacity:0}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero h1{max-width:16ch}}
+
+/* stage */
+.fig{margin:0}
+.stage{position:relative;aspect-ratio:1;width:100%;border-radius:28px;background-color:var(--panel);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100%/10) calc(100%/10);background-position:-1px -1px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.sh{position:absolute;transition:left .95s var(--e),top .95s var(--e),width .95s var(--e),height .95s var(--e),border-radius .95s var(--e),background-color .7s ease,transform .95s var(--e);transition-delay:calc(var(--i)*28ms)}
+.cap{position:absolute;z-index:5;left:18px;bottom:16px;font-size:13px;color:var(--mute);background:var(--bg);padding:6px 10px;border-radius:999px;box-shadow:0 0 0 1px var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding:0;list-style:none}
+.steps button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:52px;padding:12px 2px 0;cursor:pointer;font-size:14px;line-height:1.3;color:var(--mute);position:relative;transition:color .25s}
+.steps button::before,.steps button::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--line);border-radius:2px}
+.steps button::after{background:var(--ink);transform:scaleX(0);transform-origin:left}
+.steps button[aria-pressed=true]{color:var(--ink)}
+.steps button[aria-pressed=true]::after{animation:fill var(--dur,3600ms) linear forwards}
+.steps.paused button[aria-pressed=true]::after,.steps.still button[aria-pressed=true]::after{animation:none;transform:scaleX(1)}
+.steps button:hover{color:var(--ink)}
+.steps button:focus-visible{outline-offset:6px}
+@keyframes fill{to{transform:scaleX(1)}}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding-block:22px;display:flex;user-select:none}
+.mq ul{display:flex;flex:none;gap:56px;padding:0 28px 0 28px;margin:0;list-style:none;animation:mq 60s linear infinite}
+.mq li{display:flex;align-items:center;gap:56px;white-space:nowrap;font-size:clamp(18px,2vw,24px);letter-spacing:-0.02em}
+.mq li::after{content:"";width:9px;height:9px;background:var(--sig);border-radius:2px;transform:rotate(45deg);flex:none}
+.mq:hover ul{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.head h2{max-width:18ch}
+@media (max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* work */
+.work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
+.work .side{display:grid;gap:24px}
+.case{text-decoration:none;display:block}
+.cover{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.work>.case .cover{aspect-ratio:auto;height:100%;min-height:420px}
+.work>.case{display:flex;flex-direction:column}
+.work>.case .cover{flex:1}
+.cover .art{position:absolute;inset:0;transition:transform 1.1s var(--out)}
+.case:hover .art{transform:scale(1.035)}
+.meta{display:flex;justify-content:space-between;gap:16px;padding-top:16px;align-items:baseline;flex-wrap:wrap}
+.meta p{font-size:15px;color:var(--mute)}
+.meta h3{display:flex;align-items:center;gap:8px}
+.meta h3 svg{width:16px;height:16px;opacity:0;transform:translate(-6px,6px);transition:opacity .3s,transform .45s var(--out)}
+.case:hover .meta h3 svg{opacity:1;transform:none}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:28px}
+@media (max-width:820px){.work{grid-template-columns:minmax(0,1fr)}.work>.case .cover{min-height:0;aspect-ratio:4/3}}
+
+/* principles */
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,120px)}
+.pr .big{font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-0.03em;font-weight:400}
+.pr .big b{font-weight:500}
+.pr .big span{color:var(--mute)}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.plist .glyph{width:22px;height:22px;margin-top:2px}
+.plist h3{font-size:19px;margin-bottom:6px}
+.plist p{color:var(--mute);font-size:16px}
+@media (max-width:820px){.pr{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;padding:32px 0;border-bottom:1px solid var(--line);position:relative;isolation:isolate}
+.svc li::before{content:"";position:absolute;inset:0 -24px;background:var(--panel);border-radius:20px;z-index:-1;opacity:0;transform:scaleY(.92);transition:opacity .35s,transform .5s var(--out)}
+.svc li:hover::before{opacity:1;transform:none}
+.svc h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-0.03em;display:flex;gap:14px;align-items:baseline}
+.svc h3 i{font-style:normal;width:12px;height:12px;flex:none;background:var(--sig);transform:translateY(-3px);transition:border-radius .5s var(--out),transform .5s var(--out)}
+.svc li:hover h3 i{border-radius:50%;transform:translateY(-3px) scale(1.15)}
+.svc p{color:var(--mute)}
+.svc .tags{align-content:flex-start}
+@media (max-width:900px){.svc li{grid-template-columns:minmax(0,1fr)}.svc li::before{inset:0 -12px}}
+
+/* process */
+.proc{display:grid;gap:0;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.prow h3{font-size:18px}
+.prow p{color:var(--mute);font-size:15px;margin-top:4px}
+.track{position:relative;height:44px;border-radius:12px;background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/6));background-size:100% 100%}
+.bar{position:absolute;top:6px;bottom:6px;border-radius:9px;background:var(--ink);transform-origin:left;transition:background-color .3s}
+.bar.k{background:var(--sig)}
+.prow:hover .bar{background:var(--sig)}
+.prow:hover .bar.k{background:var(--ink)}
+.weeks{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding-bottom:12px;font-size:13px;color:var(--mute)}
+.weeks div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:760px){.prow,.weeks{grid-template-columns:minmax(0,1fr);gap:12px}.weeks>span{display:none}}
+
+/* pricing */
+.price{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.price .side{display:grid;gap:20px}
+.tier{border-radius:28px;padding:clamp(28px,3.5vw,44px);background:var(--panel);display:flex;flex-direction:column;gap:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.tier.main{background:var(--ink);color:var(--bg);box-shadow:none}
+.tier.main .mute,.tier.main li{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.tier .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.tier .len{font-size:14px}
+.amt{font-size:clamp(36px,4vw,52px);letter-spacing:-0.04em;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.amt small{font-size:16px;letter-spacing:0;font-weight:400;opacity:.7}
+.tier ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.tier li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;color:var(--mute)}
+.tier li svg{width:16px;height:16px;margin-top:3px;color:var(--sig)}
+.tier .btn{align-self:flex-start;margin-top:auto}
+.tier.main .btn.solid{background:var(--sig);color:var(--on-sig)}
+.tier.main .btn.solid:hover{background:var(--bg);color:var(--ink)}
+.tier.main h3{font-size:28px;letter-spacing:-0.03em}
+@media (max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
+
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px clamp(40px,6vw,96px);align-items:start}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.person .ph{aspect-ratio:4/5;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+.person .ph svg{width:62%;height:auto}
+.person h3{margin-top:14px;font-size:18px}
+.person p{font-size:14px;color:var(--mute)}
+.studio .lede{margin-top:24px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:40px;border-top:1px solid var(--line)}
+.facts div{padding:18px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mute)}
+.facts dd{margin:4px 0 0;font-size:17px;font-weight:500;letter-spacing:-0.01em}
+@media (max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px clamp(40px,6vw,96px)}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;font-size:clamp(18px,1.6vw,21px);letter-spacing:-0.015em;font-weight:500;min-height:44px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .pm{width:28px;height:28px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);position:relative;transition:background-color .25s,transform .45s var(--out)}
+.qa summary .pm::before,.qa summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:currentColor;translate:-50% -50%}
+.qa summary .pm::after{rotate:90deg;transition:rotate .45s var(--out)}
+.qa details[open] .pm{background:var(--sig);color:var(--on-sig);box-shadow:none}
+.qa details[open] .pm::after{rotate:0deg}
+.qa details p{padding:0 48px 26px 0;color:var(--mute);max-width:64ch}
+@media (max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}.qa details p{padding-right:0}}
+
+/* contact */
+.cta{background:var(--sig);color:var(--on-sig)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px clamp(40px,6vw,96px)}
+.cta h2{font-size:clamp(40px,6vw,84px);max-width:10ch}
+.cta .lede{color:rgba(18,18,17,.78);margin-top:24px}
+.cta .mail{display:inline-flex;margin-top:32px;font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:-0.02em;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;align-content:start}
+.f{display:grid;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:500}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--on-sig);background:rgba(255,255,255,.18);border:0;border-bottom:1.5px solid rgba(18,18,17,.5);border-radius:10px 10px 0 0;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s,background-color .2s;appearance:none;-webkit-appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23121211' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.f select option{color:#121211;background:#fff}
+.f textarea{min-height:120px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:rgba(18,18,17,.55)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#121211;background:rgba(255,255,255,.3)}
+.f .help{font-size:13px;color:rgba(18,18,17,.72)}
+.f .err{font-size:13px;font-weight:500;display:none;align-items:center;gap:6px}
+.f .err::before{content:"!";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#121211;color:var(--sig);font-size:11px;font-weight:700}
+.f.bad .err{display:flex}
+.f.bad input,.f.bad textarea{border-color:#121211;border-bottom-width:2.5px}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.send .btn{background:#121211;color:#fafaf8}
+.send .btn:hover{background:#fafaf8;color:#121211}
+.send .btn[disabled]{opacity:.5;cursor:progress}
+.done{grid-column:1/-1;display:none;padding:24px;border-radius:20px;background:rgba(255,255,255,.22);gap:12px}
+.done.show{display:grid}
+.done a{font-weight:600}
+@media (max-width:860px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{padding-block:72px 32px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.fcols h4{margin:0 0 12px;font-size:14px;font-weight:400;color:var(--mute)}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fcols a{text-decoration:none;font-size:15px;display:inline-block;padding:3px 0}
+.fcols a:hover{color:var(--sig)}
+.fcols p{max-width:34ch;color:var(--mute);font-size:15px}
+.word{display:flex;font-size:clamp(48px,13.6vw,200px);font-weight:600;letter-spacing:-0.065em;line-height:.85;margin-top:80px;user-select:none;white-space:nowrap;overflow:hidden;padding-bottom:.08em}
+.word span{display:inline-block;transition:transform .55s var(--out),color .3s}
+.word span:hover{transform:translateY(-.08em);color:var(--sig)}
+.word .sp{width:.22em}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media (max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+  .mq ul{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="First Principle, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="stem" x="3" y="2" width="5" height="20" rx="0.5"/><path class="bowl" d="M8 2h2.5a7 7 0 0 1 0 14H8z"/></svg>
+      First Principle
+    </a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#studio">Studio</a></li>
+    </ul>
+    <a class="btn solid mag" href="#contact">Book an intro call</a>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Design and AI engineering, reasoned from the ground up.</h1>
+      <p class="lede">First Principle is a studio for founders from pre-seed to Series A. We take your idea apart until only what's true is left, then build the brand, the product experience and a working AI-powered MVP on top of it.</p>
+      <div class="ctas">
+        <a class="btn solid mag" href="#contact">Book an intro call <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="#process">See how we work</a>
+      </div>
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Now booking projects for Q1 2027</p>
+    </div>
+
+    <figure class="fig">
+      <div class="stage" id="stage" role="img" aria-label="Animated diagram: loose geometric shapes are sorted into a tidy grid of primitives, then reassembled into a finished mobile app screen."></div>
+      <figcaption>
+        <ul class="steps" id="steps">
+          <li><button type="button" data-s="0" aria-pressed="true">Question the brief</button></li>
+          <li><button type="button" data-s="1" aria-pressed="false">Reduce to fundamentals</button></li>
+          <li><button type="button" data-s="2" aria-pressed="false">Rebuild what's true</button></li>
+        </ul>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="mq" aria-label="Questions we ask on every project">
+  <ul>
+    <li>What problem is actually being solved?</li>
+    <li>What can we remove?</li>
+    <li>What must be true for this to work?</li>
+    <li>What does the user need in the first ten seconds?</li>
+    <li>What would this look like if it were simple?</li>
+    <li>Which assumption is the expensive one?</li>
+  </ul>
+  <ul aria-hidden="true">
+    <li>What problem is actually being solved?</li>
+    <li>What can we remove?</li>
+    <li>What must be true for this to work?</li>
+    <li>What does the user need in the first ten seconds?</li>
+    <li>What would this look like if it were simple?</li>
+    <li>Which assumption is the expensive one?</li>
+  </ul>
+</div>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Work that explains itself in ten seconds.</h2>
+      <p class="lede">Brand, interface and code made by one team, so the story an investor hears is the same one a user feels on first launch.</p>
+    </div>
+    <div class="work">
+      <a class="case" href="#contact">
+        <div class="cover" style="background:#14302a">
+          <div class="art">
+            <svg viewBox="0 0 800 600" preserveAspectRatio="xMinYMid slice" style="width:100%;height:100%" aria-hidden="true">
+              <circle cx="430" cy="300" r="92" fill="#d8f36b"/>
+              <g fill="none" stroke="#d8f36b" stroke-width="1.5" opacity=".55">
+                <path d="M-20 420 C 120 360 220 470 360 410 S 600 330 820 400"/>
+                <path d="M-20 450 C 120 390 220 500 360 440 S 600 360 820 430" opacity=".8"/>
+                <path d="M-20 480 C 120 420 220 530 360 470 S 600 390 820 460" opacity=".6"/>
+                <path d="M-20 510 C 120 450 220 560 360 500 S 600 420 820 490" opacity=".4"/>
+                <path d="M-20 540 C 120 480 220 590 360 530 S 600 450 820 520" opacity=".25"/>
+              </g>
+              <g transform="translate(64 64)">
+                <rect width="230" height="132" rx="16" fill="#1d3f37"/>
+                <text x="22" y="40" fill="#9fb8ae" font-family="Geist,sans-serif" font-size="15">Flood exposure, 2040</text>
+                <text x="22" y="92" fill="#f2f1ec" font-family="Geist,sans-serif" font-size="44" font-weight="500" letter-spacing="-2">High</text>
+                <rect x="22" y="108" width="186" height="5" rx="2.5" fill="#2e5a4f"/>
+                <rect x="22" y="108" width="140" height="5" rx="2.5" fill="#d8f36b"/>
+              </g>
+              <text x="64" y="548" fill="#f2f1ec" font-family="Geist,sans-serif" font-size="64" font-weight="600" letter-spacing="-3">halden</text>
+            </svg>
+          </div>
+        </div>
+        <div class="meta">
+          <h3>Halden <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7"/></svg></h3>
+          <p>Climate-risk API for lenders</p>
+          <div class="tags"><span>Brand</span><span>Product</span><span>MVP</span></div>
+        </div>
+      </a>
+      <div class="side">
+        <a class="case" href="#contact">
+          <div class="cover" style="background:#f1d6ce">
+            <div class="art">
+              <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" aria-hidden="true">
+                <circle cx="660" cy="520" r="230" fill="#e6bdb1"/>
+                <g transform="translate(270 70)">
+                  <rect width="260" height="470" rx="40" fill="#fffaf8"/>
+                  <rect x="28" y="40" width="120" height="12" rx="6" fill="#5b1b17"/>
+                  <rect x="28" y="64" width="80" height="9" rx="4.5" fill="#d7b4aa"/>
+                  <rect x="28" y="104" width="204" height="150" rx="20" fill="#5b1b17"/>
+                  <path d="M52 210 q 30 -60 60 -10 t 60 -30 t 40 10" fill="none" stroke="#f1d6ce" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="28" y="280" width="204" height="10" rx="5" fill="#ecd9d3"/>
+                  <rect x="28" y="304" width="160" height="10" rx="5" fill="#ecd9d3"/>
+                  <rect x="28" y="328" width="182" height="10" rx="5" fill="#ecd9d3"/>
+                  <rect x="28" y="400" width="204" height="44" rx="22" fill="#5b1b17"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="meta">
+            <h3>Marrow <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7"/></svg></h3>
+            <p>Clinical notes, written by AI</p>
+          </div>
+        </a>
+        <a class="case" href="#contact">
+          <div class="cover" style="background:#161615">
+            <div class="art">
+              <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" aria-hidden="true">
+                <g id="tiles"></g>
+                <text x="56" y="540" fill="#f2f1ec" font-family="Geist,sans-serif" font-size="58" font-weight="600" letter-spacing="-2.5">tessel</text>
+              </svg>
+            </div>
+          </div>
+          <div class="meta">
+            <h3>Tessel <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7"/></svg></h3>
+            <p>Preview environments for every pull request</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    <p class="note">Sample projects shown for layout. Replace with your own case studies.</p>
+  </div>
+</section>
+
+<section class="band" id="principles" style="padding-top:0">
+  <div class="wrap pr">
+    <p class="big"><b>Most products are built by analogy:</b> <span>copy the market leader, add a feature, hope.</span> <b>We build by reasoning.</b> <span>We find what's true about your users, your market and your technology, then design only what follows from it.</span></p>
+    <ul class="plist" id="plist"></ul>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>One studio for the brand, the product and the code that ships it.</h2>
+      <p class="lede">No hand-off between a branding agency, a UX shop and a dev team. The people who name your product also write its first lines of code.</p>
+    </div>
+    <ul class="svc" id="svc"></ul>
+  </div>
+</section>
+
+<section class="band" id="process" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="head">
+      <h2>From first call to first users in six weeks.</h2>
+      <p class="lede">Work overlaps on purpose. Brand decisions shape the interface while it's being designed, and engineering starts as soon as the riskiest screen is settled.</p>
+    </div>
+    <div class="weeks" aria-hidden="true"><span></span><div><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span>Week 5</span><span>Week 6</span></div></div>
+    <div class="proc" id="proc"></div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <h2>Fixed scopes. Prices on the page.</h2>
+      <p class="lede">You know what you're buying before the first call. Every engagement starts with a written scope and a fixed fee, paid in two parts.</p>
+    </div>
+    <div class="price">
+      <article class="tier main">
+        <div class="top"><h3>Build sprint</h3><span class="len">6 weeks</span></div>
+        <p class="mute">Positioning, brand identity, product design and a working MVP with its AI features in production. For founders raising their next round on a product, not a deck.</p>
+        <p class="amt">$32,000 <small>from</small></p>
+        <ul id="incl"></ul>
+        <a class="btn solid mag" href="#contact">Start a build sprint <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </article>
+      <div class="side">
+        <article class="tier">
+          <div class="top"><h3>Teardown</h3><span class="len mute">2 weeks</span></div>
+          <p class="mute">A first-principles audit of your product, market and brand. You leave with positioning, a prioritised product map and a build plan you can take to any team.</p>
+          <p class="amt">$9,500 <small>fixed</small></p>
+          <a class="btn ghost" href="#contact">Book a teardown</a>
+        </article>
+        <article class="tier">
+          <div class="top"><h3>Studio partner</h3><span class="len mute">Monthly</span></div>
+          <p class="mute">Ongoing design and engineering after launch. One senior designer and one AI engineer, working in your Slack and your repo. Pause or stop with 30 days' notice.</p>
+          <p class="amt">$14,000 <small>per month</small></p>
+          <a class="btn ghost" href="#contact">Talk about a partnership</a>
+        </article>
+      </div>
+    </div>
+    <p class="note">Indicative prices for layout. Set your own before launch.</p>
+  </div>
+</section>
+
+<section class="band" id="studio" style="padding-top:0">
+  <div class="wrap studio">
+    <div>
+      <h2>Two founders. No hand-offs.</h2>
+      <p class="lede">First Principle is deliberately small. You work with the people who started the studio from the first call to the last commit, with AI doing the repetitive work so our hours go into judgement and craft.</p>
+      <dl class="facts">
+        <div><dt>Projects at a time</dt><dd>Three, at most</dd></div>
+        <div><dt>Who you talk to</dt><dd>The founders</dd></div>
+        <div><dt>Where we work</dt><dd>Your Slack, your repo</dd></div>
+        <div><dt>What you own</dt><dd>Everything, on day one</dd></div>
+      </dl>
+    </div>
+    <div class="people">
+      <div class="person">
+        <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="var(--sig)"/><rect x="30" y="30" width="18" height="40" fill="var(--ink)"/></svg></div>
+        <h3>Velakshan</h3>
+        <p>Co-founder</p>
+      </div>
+      <div class="person">
+        <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="14" width="72" height="72" fill="var(--ink)"/><circle cx="62" cy="40" r="16" fill="var(--sig)"/></svg></div>
+        <h3>Your name</h3>
+        <p>Co-founder</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div>
+      <h2>Questions founders ask us.</h2>
+      <p class="lede" style="margin-top:20px">Something else on your mind? Ask it on the intro call. It's 30 minutes and there's no pitch.</p>
+    </div>
+    <div class="qa" id="qa"></div>
+  </div>
+</section>
+
+<section class="band cta" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Start with what's true.</h2>
+      <p class="lede">Tell us what you're building and where you are. We reply within one working day with a time for a 30-minute call, or an honest note if we're not the right studio.</p>
+      <a class="mail" href="mailto:hello@firstprinciple.digital">hello@firstprinciple.digital</a>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="fname">Your name</label><input id="fname" name="name" autocomplete="name" required><span class="err">Add your name so we know who to reply to.</span></div>
+      <div class="f"><label for="femail">Work email</label><input id="femail" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err">Enter an email like name@company.com.</span></div>
+      <div class="f"><label for="fco">Company</label><input id="fco" name="company" autocomplete="organization"></div>
+      <div class="f"><label for="fstage">Stage</label><select id="fstage" name="stage"><option>Pre-seed</option><option selected>Seed</option><option>Series A</option><option>Later, or not raising</option></select></div>
+      <div class="f full"><label for="fmsg">What are you building?</label><textarea id="fmsg" name="message" required></textarea><span class="help">A few sentences is plenty: the product, who it's for, and what you need first.</span><span class="err">Tell us a little about the product, even one line.</span></div>
+      <div class="send"><button class="btn mag" type="submit" id="fsend">Send enquiry <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button><span class="help" style="font-size:13px">Opens your email app with the note filled in.</span></div>
+      <div class="done" id="done" role="status" aria-live="polite"><strong>Your note is ready.</strong><span>Your email app should open with it filled in. If it doesn't, copy it to <a id="dmail" href="mailto:hello@firstprinciple.digital">hello@firstprinciple.digital</a>.</span></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="stem" x="3" y="2" width="5" height="20" rx="0.5"/><path class="bowl" d="M8 2h2.5a7 7 0 0 1 0 14H8z"/></svg>First Principle</a>
+        <p style="margin-top:16px">Design and AI engineering for founders from pre-seed to Series A.</p>
+      </div>
+      <div><h4>Studio</h4><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:hello@firstprinciple.digital">hello@firstprinciple.digital</a></li><li><a href="#contact">Book an intro call</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="https://www.linkedin.com/">LinkedIn</a></li><li><a href="https://x.com/">X</a></li><li><a href="https://read.cv/">Read.cv</a></li></ul></div>
+    </div>
+    <div class="word" id="word" aria-hidden="true"></div>
+    <div class="legal"><span>&copy; <span id="yr">2026</span> First Principle. firstprinciple.digital</span><span>Built from first principles.</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Hero stage: primitives that question, reduce, rebuild ---------- */
+  // [x, y, w, h, radius(px or 'c'), colour, rotation, z]  (x/y/w/h in % of the stage)
+  const C = {V:'var(--sig)', K:'var(--ink)', G:'var(--shape)', W:'var(--surface)'};
+  const S = [
+    // 0: Question  — a loose composition
+    [[52,10,38,38,'c','V',0,1],[12,54,26,26,0,'K',0,2],[6,40,62,1.2,0,'K',-18,3],[20,16,8,8,'c','K',0,2],[44,62,40,9,0,'G',0,1],[74,80,10,10,0,'V',0,3],[42,6,.9,48,0,'K',0,3],[30,86,5,5,'c','G',0,2],[62,52,5,26,0,'K',0,2],[9,9,4,4,'c','V',0,2],[63,21,16,16,'c','W',0,2],[84,40,8,8,0,'G',12,1],[82,8,3,3,'c','K',0,3],[5,72,6,6,0,'V',45,2]],
+    // 1: Reduce — sorted into a specimen grid
+    [[12,12,16,16,'c','V',0,1],[52,32,16,16,0,'K',0,1],[12,79.4,16,1.2,0,'K',0,1],[32,12,16,16,'c','K',0,1],[32,52,16,16,0,'K',0,1],[72,32,16,16,0,'K',0,1],[39.4,72,1.2,16,0,'K',0,1],[12,32,16,16,'c','K',0,1],[52,52,16,16,0,'K',0,1],[72,12,16,16,'c','K',0,1],[52,12,16,16,'c','K',0,1],[12,52,16,16,0,'K',0,1],[32,32,16,16,'c','K',0,1],[72,52,16,16,0,'K',0,1]],
+    // 2: Rebuild — a finished product screen
+    [[25,23,50,30,14,'V',0,1],[25,59,8,8,6,'K',0,2],[35,12.6,24,1.6,2,'K',0,2],[25,11,7,7,'c','K',0,2],[36,62.2,37,2,3,'G',0,2],[25,84,50,6,999,'K',0,2],[35,15.6,14,1.2,2,'G',0,2],[42,34,4,15,2,'W',0,2],[36,73.2,28,2,3,'G',0,2],[30,43,4,6,2,'W',0,2],[36,39,4,10,2,'W',0,2],[18,5,64,90,24,'W',0,0],[70,12,3.5,3.5,'c','V',0,3],[25,70,8,8,6,'G',0,2]]
+  ];
+  const stage = $('#stage'), steps = $('#steps');
+  const btns = [...steps.querySelectorAll('button')];
+  const DUR = 3600;
+  stage.innerHTML = S[0].map((_, i) => `<span class="sh" style="--i:${i}"></span>`).join('') + '<span class="cap" id="cap"></span>';
+  const shapes = [...stage.querySelectorAll('.sh')];
+  const caps = ['Fig. 1 — the brief, as given', 'Fig. 2 — only the fundamentals', 'Fig. 3 — the product that follows'];
+  let cur = 0, timer = null, visible = true;
+
+  const paint = n => {
+    S[n].forEach((d, i) => {
+      const [x, y, w, h, r, c, rot, z] = d, el = shapes[i];
+      el.style.left = x + '%'; el.style.top = y + '%';
+      el.style.width = w + '%'; el.style.height = h + '%';
+      el.style.borderRadius = r === 'c' ? '50%' : r + 'px';
+      el.style.backgroundColor = C[c];
+      el.style.transform = `rotate(${rot}deg)`;
+      el.style.zIndex = z;
+    });
+    $('#cap').textContent = caps[n];
+    // clear, reflow, then set: restarts the progress line even on the same step
+    btns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    void steps.offsetWidth;
+    btns[n].setAttribute('aria-pressed', 'true');
+  };
+  const go = n => { cur = (n + 3) % 3; paint(cur); schedule(); };
+  const schedule = () => {
+    clearTimeout(timer);
+    if (reduce || !visible || document.hidden) return;
+    timer = setTimeout(() => go(cur + 1), DUR);
+  };
+  steps.style.setProperty('--dur', DUR + 'ms');
+  if (reduce) steps.classList.add('still');
+  btns.forEach(b => b.addEventListener('click', () => go(+b.dataset.s)));
+  steps.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1)); btns[cur].focus();
+    }
+  });
+  const fig = stage.closest('figure');
+  fig.addEventListener('pointerenter', () => { clearTimeout(timer); steps.classList.add('paused'); });
+  fig.addEventListener('pointerleave', () => { steps.classList.remove('paused'); go(cur); });
+  const stageObs = new IntersectionObserver(es => { visible = es[0].isIntersecting; schedule(); });
+  stageObs.observe(stage);
+  document.addEventListener('visibilitychange', schedule);
+  paint(0); schedule();
+
+  /* ---------- Nav border once scrolled ---------- */
+  const navObs = new IntersectionObserver(es => $('#nav').classList.toggle('on', !es[0].isIntersecting));
+  navObs.observe($('#top'));
+
+  /* ---------- Tessel cover tiles ---------- */
+  let t = '';
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) {
+    const hit = r === 1 && c === 6;
+    const o = ((r * 7 + c * 3) % 5) / 10 + .12;
+    t += `<rect x="${56 + c * 80}" y="${48 + r * 80}" width="64" height="64" rx="10" fill="${hit ? '#ff4a1c' : '#f2f1ec'}" opacity="${hit ? 1 : o.toFixed(2)}"/>`;
+  }
+  $('#tiles').innerHTML = t;
+
+  /* ---------- Principles ---------- */
+  const glyph = [
+    '<circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="2.5" fill="var(--sig)"/>',
+    '<rect x="2" y="2" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 11h10" stroke="var(--sig)" stroke-width="2"/>',
+    '<path d="M2 20L11 2l9 18z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11" cy="14" r="2.5" fill="var(--sig)"/>',
+    '<rect x="2" y="9" width="18" height="4" fill="var(--sig)"/><path d="M11 2v18" stroke="currentColor" stroke-width="1.5"/>'
+  ];
+  const P = [
+    ['Question the brief', 'Every request carries an assumption. We find it, test it, and only then start drawing.'],
+    ['Remove before you add', 'The strongest version of a screen, a pitch or a logo usually has fewer things in it.'],
+    ['Prove it in software', 'Decks don\'t get users. We put working product in front of people early and let them correct us.'],
+    ['Craft by people, speed from AI', 'Judgement and taste stay human. AI takes the repetitive build work, so a small team ships like a big one.']
+  ];
+  $('#plist').innerHTML = P.map(([h, p], i) => `<li><svg class="glyph" viewBox="0 0 22 22" aria-hidden="true">${glyph[i]}</svg><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+
+  /* ---------- Services ---------- */
+  const SV = [
+    ['Brand identity', 'A name that holds up, a positioning line you can defend, and an identity system built to scale from a favicon to a billboard.', ['Positioning', 'Naming', 'Logo and type', 'Voice', 'Pitch deck']],
+    ['Product design', 'Research-led UX and interface design for the flows that decide whether people stay, built into a design system your team can extend.', ['User research', 'UX flows', 'UI design', 'Prototypes', 'Design system']],
+    ['AI MVP engineering', 'A production MVP with the AI parts done properly: retrieval, agents and evaluations, not a demo that breaks on the second prompt.', ['Next.js and React', 'LLM features', 'Agents', 'Evals', 'Analytics']],
+    ['Website and launch', 'A marketing site that says what you do in one screen, ships fast, and is easy for your team to edit after we leave.', ['Website', 'Motion', 'CMS', 'Launch assets']]
+  ];
+  $('#svc').innerHTML = SV.map(([h, p, tags]) => `<li><h3><i aria-hidden="true"></i>${h}</h3><p>${p}</p><div class="tags">${tags.map(x => `<span>${x}</span>`).join('')}</div></li>`).join('');
+
+  /* ---------- Process (weeks 0–6) ---------- */
+  const PR = [
+    ['Teardown', 'Two-day workshop. We question the problem, the user and the market until only facts remain.', 0, 0.5, 1],
+    ['Strategy and positioning', 'Who it\'s for, what it replaces, and the one sentence that sells it.', 0.4, 1.8],
+    ['Brand identity', 'Name check, logo, type, colour and voice, tested on real screens.', 1, 3],
+    ['Product design', 'Core flows first, then the interface and the design system behind it.', 1.6, 4.4],
+    ['AI build', 'The MVP in production, with its AI features evaluated against real inputs.', 2.6, 6],
+    ['Launch and learn', 'Website live, analytics in place, first users onboarded, next steps written down.', 5.2, 6, 1]
+  ];
+  $('#proc').innerHTML = PR.map(([h, p, a, b, k]) => `<div class="prow"><div><h3>${h}</h3><p>${p}</p></div><div class="track" role="img" aria-label="${h}: week ${Math.floor(a) + 1} to week ${Math.ceil(b)}"><span class="bar${k ? ' k' : ''}" style="left:${a / 6 * 100}%;width:${(b - a) / 6 * 100}%"></span></div></div>`).join('');
+
+  /* ---------- Pricing inclusions ---------- */
+  const tick = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+  $('#incl').innerHTML = ['Teardown workshop and positioning', 'Identity system and brand guidelines', 'Designed and tested core product flows', 'Production MVP with AI features and evals', 'Marketing site and launch assets', 'All source files and code, yours from day one']
+    .map(x => `<li>${tick}<span>${x}</span></li>`).join('');
+
+  /* ---------- FAQ ---------- */
+  const FQ = [
+    ['Do you only work with venture-backed startups?', 'Mostly, because that\'s where our process fits best: founders between pre-seed and Series A who need a brand and a product at the same time. We also take on new products inside established companies when the team can move at startup speed.'],
+    ['How do you actually use AI?', 'Two ways. In the products we build, we design and ship AI features with proper evaluations so they hold up with real users. In our own work, AI handles the repetitive parts of research synthesis, code and asset production, which is how two founders deliver at the pace of a larger team.'],
+    ['Who owns the design files and the code?', 'You do, from the first day. Figma files, repositories and accounts are set up under your organisation, not ours.'],
+    ['Can you work with our in-house engineers?', 'Yes. Many teams keep their own engineers on the core platform while we design and build the new product surface. We work in your repo, follow your conventions and hand over with documentation.'],
+    ['What happens after the MVP ships?', 'You can take it in-house with a full handover, or keep us on as a studio partner on a monthly basis. Either way you get a written plan for the next three months.']
+  ];
+  $('#qa').innerHTML = FQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}<span class="pm" aria-hidden="true"></span></summary><p>${a}</p></details>`).join('');
+
+  /* ---------- Footer wordmark ---------- */
+  $('#word').innerHTML = [...'First Principle'].map(ch => ch === ' ' ? '<span class="sp"></span>' : `<span>${ch}</span>`).join('');
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- Magnetic buttons (fine pointers only) ---------- */
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.mag').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) * 0.18, dy = (e.clientY - r.top - r.height / 2) * 0.28;
+        el.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Contact form ---------- */
+  const form = $('#form');
+  const rules = { fname: v => v.trim().length > 1, femail: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), fmsg: v => v.trim().length > 2 };
+  const check = id => { const el = $('#' + id), ok = rules[id](el.value); el.closest('.f').classList.toggle('bad', !ok); el.setAttribute('aria-invalid', ok ? 'false' : 'true'); return ok; };
+  Object.keys(rules).forEach(id => {
+    const el = $('#' + id);
+    el.addEventListener('blur', () => { if (el.value) check(id); });
+    el.addEventListener('input', () => { if (el.closest('.f').classList.contains('bad')) check(id); });
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(id => !check(id));
+    if (bad.length) { $('#' + bad[0]).focus(); return; }
+    const v = id => $('#' + id).value.trim();
+    const body = `${v('fmsg')}\n\n${v('fname')}${v('fco') ? ', ' + v('fco') : ''}\nStage: ${v('fstage')}\n${v('femail')}`;
+    const href = 'mailto:hello@firstprinciple.digital?subject=' + encodeURIComponent('New project: ' + (v('fco') || v('fname'))) + '&body=' + encodeURIComponent(body);
+    $('#dmail').href = href;
+    const btn = $('#fsend'); btn.disabled = true;
+    setTimeout(() => { btn.disabled = false; $('#done').classList.add('show'); location.href = href; }, 350);
+  });
+}
+</script>
+</body>
+</html>
