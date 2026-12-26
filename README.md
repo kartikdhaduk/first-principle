@@ -6,6 +6,7 @@ All versions: https://kartikdhaduk.github.io/first-principle/
 
 | Version | Name | Folder | Link |
 | --- | --- | --- | --- |
+| 10 | White page with a showreel | `v10/` | https://kartikdhaduk.github.io/first-principle/v10/ |
 | 9 | White page | `v9/` | https://kartikdhaduk.github.io/first-principle/v9/ |
 | 8 | Dark first | `v8/` | https://kartikdhaduk.github.io/first-principle/v8/ |
 | 5 | Connect the dots | `v5/` | https://kartikdhaduk.github.io/first-principle/v5/ |
@@ -27,7 +28,7 @@ All versions: https://kartikdhaduk.github.io/first-principle/
 
 There is no version 6 or 7. The numbers jump because version 8 was named directly.
 
-Each version also has a git tag (`v1` to `v9`) marking the commit that added it.
+Each version also has a git tag (`v1` to `v10`) marking the commit that added it.
 
 ## Change a version
 
